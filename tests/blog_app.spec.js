@@ -46,7 +46,7 @@ describe('Blog app', () => {
         await page.getByRole('button', { name: 'Log out' }).click()
         
         await expect(
-            page.getByText( 'Log in' )
+            page.getByText( 'log in' )
         ).toBeVisible()
     }
 
