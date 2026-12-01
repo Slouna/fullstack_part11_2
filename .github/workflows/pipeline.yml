@@ -11,6 +11,7 @@ on:
 
 jobs:
   playwright_test:
+    needs: [backend_test]
     timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
@@ -46,7 +47,7 @@ jobs:
         run: npm ci
       - name: run tests
         run: npm run test
-  backend_tests:
+  backend_test:
     runs-on: ubuntu-latest
     defaults:
       run:
