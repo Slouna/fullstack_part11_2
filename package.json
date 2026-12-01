@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "npm --prefix backend start",
+    "build": "npm ci --prefix backend && npm ci --prefix bloglist-frontend && npm run build --prefix bloglist-frontend",
     "test": "playwright test",
     "test:report": "playwright show-report"
   },
