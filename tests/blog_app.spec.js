@@ -25,13 +25,13 @@ describe('Blog app', () => {
     })
 
     const logIn = async (page, username, password) => {
-        console.log(username, password)
+        //console.log(username, password)
         await page.goto('http://localhost:5173/login')
         
         //await page.getByRole('button', { name: 'login' }).click()
         const textboxes = await page.getByRole('textbox').all()
         await expect(page.getByLabel('Username')).toBeVisible()
-        
+
         await page.getByLabel('Username').fill(username)
         await page.getByLabel('Password').fill(password)
     
@@ -46,7 +46,7 @@ describe('Blog app', () => {
         await page.getByRole('button', { name: 'Log out' }).click()
         
         await expect(
-            page.getByRole('button', { name: 'Log out' })
+            page.getByText( 'Log out' )
         ).toBeHidden()
     }
 
