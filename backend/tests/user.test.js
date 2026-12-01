@@ -67,11 +67,11 @@ describe('Tests user creation with invalid credentials', () => {
       .send(newUser)
       .expect(400)
 
-    
+
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
 
-    assert.strictEqual(response.body.error, "Invalid username")
+    assert.strictEqual(response.body.error, 'Invalid username')
   })
 
   test('creation fails with too short username', async () => {
@@ -88,11 +88,11 @@ describe('Tests user creation with invalid credentials', () => {
       .send(newUser)
       .expect(400)
 
-    
+
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
 
-    assert.strictEqual(response.body.error, "Invalid username")
+    assert.strictEqual(response.body.error, 'Invalid username')
   })
 
   test('creation fails without password', async () => {
@@ -108,11 +108,11 @@ describe('Tests user creation with invalid credentials', () => {
       .send(newUser)
       .expect(400)
 
-    
+
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
 
-    assert.strictEqual(response.body.error, "Invalid password")
+    assert.strictEqual(response.body.error, 'Invalid password')
   })
 
   test('creation fails with too short password', async () => {
@@ -129,11 +129,11 @@ describe('Tests user creation with invalid credentials', () => {
       .send(newUser)
       .expect(400)
 
-    
+
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
 
-    assert.strictEqual(response.body.error, "Invalid password")
+    assert.strictEqual(response.body.error, 'Invalid password')
   })
 
   test('creation fails with duplicate username', async () => {
@@ -150,11 +150,11 @@ describe('Tests user creation with invalid credentials', () => {
       .send(newUser)
       .expect(400)
 
-    
+
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
 
-    assert.strictEqual(response.body.error, "expected `username` to be unique")
+    assert.strictEqual(response.body.error, 'expected `username` to be unique')
   })
 })
 

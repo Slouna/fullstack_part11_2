@@ -123,45 +123,6 @@ describe('Blog app', () => {
             await expect(page.getByRole('button', {name:'Remove'})).toBeHidden()
             
         } )
-//ois varmaan joku siistimpi keino, ainaki ois voinu tehdä loopin likeille
-        /*
-        test('blog are in order of likes', async ({page}) => {
-            await createBlog(page, "most liked", "aaa", "abcd.com")
-            await createBlog(page, "least liked", "bbb", "abcd.org")
-            await createBlog(page, "med liked", "ccc", "abcd.fi")
-
-            const bestBlog = page.locator('.blogCard').filter({hasText: 'most liked'})
-
-            const medBlog = page.locator('.blogCard').filter({hasText: 'med liked'})
-
-            const worstBlog = page.locator('.blogCard').filter({hasText: 'least liked'})
-
-            await bestBlog.getByRole('button', {name: 'view'}).click()
-            await bestBlog.getByRole('button', {name: 'Like'}).click()
-            await bestBlog.getByRole('button', {name: 'Like'}).click()
-            await bestBlog.getByRole('button', {name: 'Like'}).click()
-            await bestBlog.getByRole('button', {name: 'Like'}).click()
-            await bestBlog.getByRole('button', {name: 'Like'}).click()
-
-            await medBlog.getByRole('button', {name: 'view'}).click()
-            await medBlog.getByRole('button', {name: 'Like'}).click()
-            await medBlog.getByRole('button', {name: 'Like'}).click()
-            await medBlog.getByRole('button', {name: 'Like'}).click()
-
-            await worstBlog.getByRole('button', {name: 'view'}).click()
-            await worstBlog.getByRole('button', {name: 'Like'}).click()
-            
-            const blogs = page.locator('.blogCard')
-
-            await expect(blogs.nth(0)).toContainText('most liked')
-            await expect(blogs.nth(1)).toContainText('med liked')
-            await expect(blogs.nth(2)).toContainText('least liked')
-            
-
-
-        })
-        */
-
 
       })
 })
