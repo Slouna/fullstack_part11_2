@@ -20,7 +20,11 @@ mongoose
     logger.error('error connection to MongoDB:', error.message)
   })
 
-//app.use(express.static('dist'))
+const path = require('path')
+
+app.use(express.static(
+  path.join(__dirname, '../bloglist-frontend/dist')
+))
 app.use(express.json())
 app.use(middleware.requestLogger)
 app.use(middleware.tokenExtractor)
