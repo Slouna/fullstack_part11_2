@@ -63,8 +63,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: | 
-          node -e "console.log('MONGODB_URI exists:', !!process.env.MONGODB_URI)"
       - run: npm ci
+      - name: Test MongoDB connection
+        run: |
+          node -e "
+            const mongoose = require('mongoose');
+            mongoose.connect(process.env.MONGODB_URI, {
+              serverSelectionTimeoutMS: 10000
+            })
+            .then(async () => {
+              console.log('MongoDB connection successful');
+              await mongoose.disconnect();
+            })
+            .catch(error => {
+              console.error(error);
+              process.exit(1);
+            });
+          "
       - run: npm test
 
