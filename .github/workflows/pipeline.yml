@@ -56,11 +56,15 @@ jobs:
       MONGODB_URI: ${{secrets.MONGODB_URI}}
       PORT: ${{secrets.PORT}}
       SECRET: ${{secrets.SECRET}}
+    
     steps:
+      
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: | 
+          node -e "console.log('MONGODB_URI exists:', !!process.env.MONGODB_URI)"
       - run: npm ci
       - run: npm test
 
