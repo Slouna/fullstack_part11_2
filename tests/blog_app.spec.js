@@ -46,8 +46,8 @@ describe('Blog app', () => {
         await page.getByRole('button', { name: 'Log out' }).click()
         
         await expect(
-            page.getByText( 'Log out' )
-        ).toBeHidden()
+            page.getByText( 'Log in' )
+        ).toBeVisible()
     }
 
     const createBlog = async (page, title, author, url) => {
