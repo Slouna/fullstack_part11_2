@@ -46,7 +46,7 @@ describe('Blog app', () => {
         await page.getByRole('button', { name: 'Log out' }).click()
         
         await expect(
-            page.getByText( 'log in' )
+            page.getByText( 'Log in' )
         ).toBeVisible()
     }
 
@@ -116,7 +116,7 @@ describe('Blog app', () => {
             page.on('dialog', dialog => dialog.accept());
             await page.getByRole('button', { name: 'Remove' }).click()
 
-            await expect(page.getByText('Test Blog Pasi Bloggaaja')).toBeHidden()
+            await expect(page.getByText('Test Blog by Pasi Bloggaaja')).toBeHidden()
 
         })
 
@@ -129,10 +129,13 @@ describe('Blog app', () => {
             await logOut(page)
 
             await logIn(page, "testeri", "testeri")
-            //await expect(page.getByText('logged in')).toBeVisible()
+            await expect(
+                page.getByText('Timo Testaaja logged in')
+            ).toBeVisible({timeout: 10000})
 
-            await page.getByText('blogs').click()
-            await page.getByRole('link', {name: 'Test Blog by Pasi Bloggaaja'}).click()
+            await page.getByRole('link', {name: 'blogs'}).click({timeout: 10000})
+            await page.getByRole('link', {name: 'Test Blog by Pasi Bloggaaja'}).click({timeout: 10000})
+            await expect(page.getByText('Likes: 0')).toBeVisible({timeout: 10000})
             await expect(page.getByRole('button', {name:'Remove'})).toBeHidden()
             
         } )
