@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
-      MONGODB_URI: ${{secrets.MONGODB_URI}}
+      TEST_MONGODB_URI: ${{secrets.TEST_MONGODB_URI}}
       PORT: ${{secrets.PORT}}
       SECRET: ${{secrets.SECRET}}
     steps:
@@ -59,7 +59,7 @@ jobs:
       run:
         working-directory: ./backend
     env:
-      MONGODB_URI: ${{secrets.MONGODB_URI}}
+      TEST_MONGODB_URI: ${{secrets.TEST_MONGODB_URI}}
       PORT: ${{secrets.PORT}}
       SECRET: ${{secrets.SECRET}}
     
