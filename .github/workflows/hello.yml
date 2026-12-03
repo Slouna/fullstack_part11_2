@@ -1,0 +1,15 @@
+name: Periodic Hello
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+jobs:
+  health_check:
+    runs-on: ubuntu-latest
+    steps:
+       - uses: jtalk/url-health-check-action@v5
+         with:
+            url: 'https://fullstack-part11-2.onrender.com' 
+       - run: echo "hello!"
