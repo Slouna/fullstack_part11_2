@@ -120,25 +120,42 @@ describe('Blog app', () => {
 
         })
 
-        test('no delete option for other users blogs', async({page}) =>{
-            //tests that it shows to OP but not to others
+        //used chat-gpt trying to fix this, it was very unstable
+        test('no delete option for other users blogs', async ({ page, browser }) => {
+            test.setTimeout(90000)
             await createBlog(page, 'Test Blog', 'Pasi Bloggaaja', 'example.com')
+
             await page.getByText('Test Blog by Pasi Bloggaaja').click()
-            await expect(page.getByRole('button', {name:'Remove'})).toBeVisible()
-            
-            await logOut(page)
 
-            await logIn(page, "testeri", "testeri")
             await expect(
-                page.getByText('Timo Testaaja logged in')
-            ).toBeVisible({timeout: 10000})
+                page.getByRole('button', { name: 'Remove' })
+            ).toBeVisible()
 
-            await page.getByRole('link', {name: 'blogs'}).click({timeout: 10000})
-            await page.getByRole('link', {name: 'Test Blog by Pasi Bloggaaja'}).click({timeout: 10000})
-            await expect(page.getByText('Likes: 0')).toBeVisible({timeout: 10000})
-            await expect(page.getByRole('button', {name:'Remove'})).toBeHidden()
             
-        } )
+            const context = await browser.newContext()
+
+            try {
+                const secondPage = await context.newPage()
+
+                await logIn(secondPage, 'testeri', 'testeri')
+
+                await expect(
+                    secondPage.getByText('Timo Testaaja logged in')
+                ).toBeVisible()
+
+                await secondPage.getByRole('link', {name: 'Test Blog by Pasi Bloggaaja'}).click()
+
+                await expect(
+                    secondPage.getByText('Likes: 0')
+                ).toBeVisible()
+
+                await expect(
+                    secondPage.getByRole('button', { name: 'Remove' })
+                ).toBeHidden()
+            } finally {
+                await context.close()
+            }
+        })
 
       })
 })

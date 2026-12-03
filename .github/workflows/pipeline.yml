@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
-      MONGODB_URI: ${{secrets.MONGODB_URI}}
+      TEST_MONGODB_URI: ${{secrets.TEST_MONGODB_URI}}
       PORT: ${{secrets.PORT}}
       SECRET: ${{secrets.SECRET}}
     steps:
@@ -59,7 +59,7 @@ jobs:
       run:
         working-directory: ./backend
     env:
-      MONGODB_URI: ${{secrets.MONGODB_URI}}
+      TEST_MONGODB_URI: ${{secrets.TEST_MONGODB_URI}}
       PORT: ${{secrets.PORT}}
       SECRET: ${{secrets.SECRET}}
     
@@ -74,7 +74,7 @@ jobs:
         run: |
           node -e "
             const mongoose = require('mongoose');
-            mongoose.connect(process.env.MONGODB_URI, {
+            mongoose.connect(process.env.TEST_MONGODB_URI, {
               serverSelectionTimeoutMS: 10000
             })
             .then(async () => {
@@ -87,4 +87,31 @@ jobs:
             });
           "
       - run: npm test
-
+    
+  simple_deployment_pipeline:
+    needs: playwright_test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies 
+        run: npm ci
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: npm ci
+      - name: Install frontend dependencies
+        working-directory: ./bloglist-frontend
+        run: npm ci  
+      - name: Check style frontend 
+        working-directory: ./bloglist-frontend      
+        run: npm run lint
+      - name: Check style backend 
+        working-directory: ./backend      
+        run: npm run lint
+      - name: run npm build
+        run: npm run build
+      - name: Trigger deployment
+        if: ${{ github.event_name == 'push' &&  !contains(join(github.event.commits.*.message, ' '), '#skip')}}
+        run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}

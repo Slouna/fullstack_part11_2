@@ -1,4 +1,4 @@
-const dummy = (blogs) => {
+const dummy = () => {
   return 1
 }
 
@@ -22,6 +22,7 @@ const favoriteBlog = (blogs) => {
 }
 
 
+
 const mostBlogs = (blogs) => {
   if (blogs === null|| blogs.length === 0 ){
     return 'No blogs found'
@@ -29,10 +30,10 @@ const mostBlogs = (blogs) => {
 
   let authors = [{
     'name': blogs[0].author, 'blogs': 1 }]
-  let found = false
+  //let found = false
 
   for (let i = 1; i < blogs.length; i++){
-    found = false
+    let found = false
     for (let j = 0; j < authors.length; j++){
       if (blogs[i].author === authors[j].name){
         authors[j].blogs += 1
@@ -56,10 +57,10 @@ const mostLikes = (blogs) => {
 
   let authors = [{
     'name': blogs[0].author, 'likes': blogs[0].likes }]
-  let found = false
+  //let found = false
 
   for (let i = 1; i < blogs.length; i++){
-    found = false
+    let found = false
     for (let j = 0; j < authors.length; j++){
       if (blogs[i].author === authors[j].name){
         authors[j].likes += blogs[i].likes

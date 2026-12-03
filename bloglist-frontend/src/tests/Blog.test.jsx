@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import Blog from '../components/Blog'
-import userEvent from '@testing-library/user-event'
 import Togglable from '../components/Togglable'
 import NewBlogForm from '../components/NewBlogForm'
 import { MemoryRouter } from 'react-router-dom'
