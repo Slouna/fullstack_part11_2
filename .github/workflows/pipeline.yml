@@ -87,4 +87,29 @@ jobs:
             });
           "
       - run: npm test
-
+    
+  simple_deployment_pipeline:
+    needs: playwright_test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies 
+        run: npm ci
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: npm ci
+      - name: Install frontend dependencies
+        working-directory: ./bloglist-frontend
+        run: npm ci  
+      - name: Check style        
+        run: npm run eslint
+      - name: run npm test
+        run: npm run test
+      - name: run npm build
+        run: npm run build
+      - name: Trigger deployment
+        if: ${{ github.event_name == 'push' &&  !contains(join(github.event.commits.*.message, ' '), '#skip')}}
+        run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
