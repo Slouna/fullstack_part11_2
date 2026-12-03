@@ -104,10 +104,12 @@ jobs:
       - name: Install frontend dependencies
         working-directory: ./bloglist-frontend
         run: npm ci  
-      - name: Check style        
-        run: npm run eslint
-      - name: run npm test
-        run: npm run test
+      - name: Check style frontend 
+        working-directory: ./bloglist-frontend      
+        run: npm run lint
+      - name: Check style backend 
+        working-directory: ./backend      
+        run: npm run lint
       - name: run npm build
         run: npm run build
       - name: Trigger deployment

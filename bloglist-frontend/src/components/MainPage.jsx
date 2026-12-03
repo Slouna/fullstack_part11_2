@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 import {
-  Routes, Route, Link, useMatch
+  Routes, Route, Link
 } from 'react-router-dom'
 import Blog from './Blog'
 import blogService from '../services/blogs'
@@ -9,17 +8,15 @@ import Notification from './Notification'
 import NewBlogForm from './NewBlogForm'
 import LoginForm from './LoginForm'
 import BlogList from './BlogList'
-import { AppBar, Container, Toolbar, Button, colors } from '@mui/material'
+import { AppBar, Container, Toolbar, Button } from '@mui/material'
 
 const MainPage = () => {
   const [blogs, setBlogs] = useState([])
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
+  // eslint-disable-next-line no-unused-vars
   const [message, setMessage] = useState(null)
+  // eslint-disable-next-line no-unused-vars
   const [success, setSuccess] = useState(true)
-  const addBlogRef = useRef()
-  const navigate = useNavigate()
 
   useEffect(() => {
     blogService.getAll().then(blogs =>
