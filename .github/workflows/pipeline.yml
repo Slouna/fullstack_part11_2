@@ -130,12 +130,12 @@ jobs:
         env:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
             DEFAULT_BUMP: patch
-  #status_message:
-  #  needs: [simple_deployment_pipeline]
-  #  runs-on: ubuntu-latest
-  #  steps:
-  #    - uses: sarisia/actions-status-discord@v1
-  #      if: always()
-  #      with:
-  #          webhook: ${{ secrets.DISCORD_WEBHOOK }}
-  #          status: ${{ job.status }}
+  status_message:
+    needs: [simple_deployment_pipeline]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+            webhook: ${{ secrets.DISCORD_WEBHOOK }}
+            status: ${{ job.status }}
