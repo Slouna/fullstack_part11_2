@@ -1,0 +1,52 @@
+services:
+  app:
+    image: bloglist-front-dev
+    build:
+      context: ./bloglist-frontend
+      dockerfile: dev.Dockerfile  
+    volumes:
+      - ./bloglist-frontend:/usr/src/app
+      - /usr/src/app/node_modules
+
+    container_name: todo-front-dev 
+
+  server:
+    image: bloglist-back-dev
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      MONGODB_URI: mongodb://root:example@mongo:27017/bloglist_dev?authSource=admin
+      PORT: 3003
+    
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: bloglist_dev
+    volumes:
+    - mongo_data:/data/db
+
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    container_name: reverse-proxy
+    depends_on:
+      - app
+      - server # wait for the frontend container to be started
+
+
+volumes:
+  mongo_data:
